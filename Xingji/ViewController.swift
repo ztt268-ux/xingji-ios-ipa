@@ -62,6 +62,36 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .default }
 
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        injectSafeAreaInsets()
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        injectSafeAreaInsets()
+    }
+
+    private func injectSafeAreaInsets() {
+        guard webView != nil else { return }
+        let top = view.safeAreaInsets.top
+        let js = """
+        (function(){
+          var t = \(top);
+          var root = document.documentElement;
+          if (!root) return;
+          root.style.setProperty('--status-bar-height', t + 'px');
+          var meta = document.querySelector('meta[name=viewport]');
+          if (meta) {
+            var c = meta.getAttribute('content') || '';
+            if (c.indexOf('viewport-fit') === -1) {
+              meta.setAttribute('content', c + ', viewport-fit=cover');
+            }
+          }
+        })();
+        """
+        webView.evaluateJavaScript(js, completionHandler: nil)
+    }
+
     func webView(
         _ webView: WKWebView,
         decidePolicyFor navigationAction: WKNavigationAction,
