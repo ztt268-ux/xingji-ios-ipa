@@ -2,7 +2,7 @@ import UIKit
 import WebKit
 
 final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
-    private let startURL = URL(string: "https://xingjiyouxi.com")!
+    private let startURL = URL(string: "https://xingjiyouxi.com/?ipa=1.0.3")!
     private var webView: WKWebView!
     private let progressView = UIProgressView(progressViewStyle: .bar)
     private var progressObs: NSKeyValueObservation?
@@ -57,7 +57,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
             self.progressView.isHidden = web.estimatedProgress >= 1
         }
 
-        wv.load(URLRequest(url: startURL))
+        wv.load(URLRequest(url: startURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30))
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .default }
@@ -139,7 +139,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
         )
         alert.addAction(UIAlertAction(title: "重试", style: .default) { [weak self] _ in
             guard let self else { return }
-            self.webView.load(URLRequest(url: self.startURL))
+            self.webView.load(URLRequest(url: self.startURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30))
         })
         alert.addAction(UIAlertAction(title: "取消", style: .cancel))
         present(alert, animated: true)
