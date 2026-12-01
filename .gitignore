@@ -1,0 +1,7 @@
+.DS_Store
+xcuserdata/
+build_output/
+artifacts/
+*.ipa
+ios-binary-strings.txt
+DerivedData/
