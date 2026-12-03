@@ -2,7 +2,7 @@ import UIKit
 import WebKit
 
 final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
-    private let startURL = URL(string: "https://xingjiyouxi.com/?ipa=1.0.4")!
+    private let startURL = URL(string: "https://xingjiyouxi.com/?ipa=1.0.5")!
     private var webView: WKWebView!
     private let progressView = UIProgressView(progressViewStyle: .bar)
     private var progressObs: NSKeyValueObservation?
